@@ -67,10 +67,13 @@ export default function ApplyModal({ open, onClose, jobTitle }) {
         if (files[k]) fd.append(k, files[k]);
       });
 
-      const res = await fetch("https://backend-ktalent-human-consultancy.onrender.com", {
-        method: "POST",
-        body: fd,
-      });
+      const res = await fetch(
+        "https://backend-ktalent-human-consultancy.onrender.com/apply",
+        {
+          method: "POST",
+          body: fd,
+        }
+      );
 
       const data = await res.json();
       if (res.ok) {
@@ -113,7 +116,8 @@ export default function ApplyModal({ open, onClose, jobTitle }) {
 
         <h3 className="text-2xl font-bold mb-2">Apply — {jobTitle}</h3>
         <p className="text-sm text-gray-300 mb-4">
-          Please fill details & upload all required documents (PDF/JPG/PNG, max 6MB per file).
+          Please fill details & upload all required documents (PDF/JPG/PNG, max
+          6MB per file).
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -150,44 +154,99 @@ export default function ApplyModal({ open, onClose, jobTitle }) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <label>
               <div className="text-sm text-gray-300 mb-1">Passport (front)</div>
-              <input name="passport_front" onChange={handleFile} type="file" accept=".pdf,.jpg,.jpeg,.png" />
+              <input
+                name="passport_front"
+                onChange={handleFile}
+                type="file"
+                accept=".pdf,.jpg,.jpeg,.png"
+              />
             </label>
             <label>
               <div className="text-sm text-gray-300 mb-1">Passport (back)</div>
-              <input name="passport_back" onChange={handleFile} type="file" accept=".pdf,.jpg,.jpeg,.png" />
+              <input
+                name="passport_back"
+                onChange={handleFile}
+                type="file"
+                accept=".pdf,.jpg,.jpeg,.png"
+              />
             </label>
             <label>
-              <div className="text-sm text-gray-300 mb-1">Passport photo (white bg)</div>
-              <input name="photo" onChange={handleFile} type="file" accept=".jpg,.jpeg,.png" />
+              <div className="text-sm text-gray-300 mb-1">
+                Passport photo (white bg)
+              </div>
+              <input
+                name="photo"
+                onChange={handleFile}
+                type="file"
+                accept=".jpg,.jpeg,.png"
+              />
             </label>
             <label>
-              <div className="text-sm text-gray-300 mb-1">Education certificate</div>
-              <input name="education" onChange={handleFile} type="file" accept=".pdf,.jpg,.jpeg,.png" />
+              <div className="text-sm text-gray-300 mb-1">
+                Education certificate
+              </div>
+              <input
+                name="education"
+                onChange={handleFile}
+                type="file"
+                accept=".pdf,.jpg,.jpeg,.png"
+              />
             </label>
             <label>
-              <div className="text-sm text-gray-300 mb-1">Experience certificate</div>
-              <input name="experience" onChange={handleFile} type="file" accept=".pdf,.jpg,.jpeg,.png" />
+              <div className="text-sm text-gray-300 mb-1">
+                Experience certificate
+              </div>
+              <input
+                name="experience"
+                onChange={handleFile}
+                type="file"
+                accept=".pdf,.jpg,.jpeg,.png"
+              />
             </label>
             <label>
               <div className="text-sm text-gray-300 mb-1">Aadhaar</div>
-              <input name="aadhaar" onChange={handleFile} type="file" accept=".pdf,.jpg,.jpeg,.png" />
+              <input
+                name="aadhaar"
+                onChange={handleFile}
+                type="file"
+                accept=".pdf,.jpg,.jpeg,.png"
+              />
             </label>
             <label>
               <div className="text-sm text-gray-300 mb-1">PAN</div>
-              <input name="pan" onChange={handleFile} type="file" accept=".pdf,.jpg,.jpeg,.png" />
+              <input
+                name="pan"
+                onChange={handleFile}
+                type="file"
+                accept=".pdf,.jpg,.jpeg,.png"
+              />
             </label>
             <label>
-              <div className="text-sm text-gray-300 mb-1">Birth certificate</div>
-              <input name="birth_certificate" onChange={handleFile} type="file" accept=".pdf,.jpg,.jpeg,.png" />
+              <div className="text-sm text-gray-300 mb-1">
+                Birth certificate
+              </div>
+              <input
+                name="birth_certificate"
+                onChange={handleFile}
+                type="file"
+                accept=".pdf,.jpg,.jpeg,.png"
+              />
             </label>
           </div>
 
           {/* Buttons */}
           <div className="flex items-center gap-3 mt-4">
-            <button type="submit" className="bg-blue-600 px-4 py-2 rounded font-semibold">
+            <button
+              type="submit"
+              className="bg-blue-600 px-4 py-2 rounded font-semibold"
+            >
               Submit Application
             </button>
-            <button type="button" onClick={onClose} className="text-gray-300 px-3 py-2">
+            <button
+              type="button"
+              onClick={onClose}
+              className="text-gray-300 px-3 py-2"
+            >
               Cancel
             </button>
             <div className="ml-auto text-sm text-gray-300">{status}</div>

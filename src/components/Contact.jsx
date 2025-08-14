@@ -22,13 +22,18 @@ export default function Contact() {
     setStatus("Sending...");
 
     try {
-      const res = await fetch("https://backend-ktalent-human-consultancy.onrender.com", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
+      const res = await fetch(
+  "https://backend-ktalent-human-consultancy.onrender.com/contact",
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(formData),
+  }
+);
+
+      
 
       if (res.ok) {
         setStatus("Message sent successfully!");

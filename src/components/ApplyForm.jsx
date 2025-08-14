@@ -31,18 +31,21 @@ export default function ApplyForm({ jobTitle, onClose }) {
       data.append("phone", formData.phone);
       data.append("resume", formData.resume);
 
-      await axios.post("https://backend-ktalent-human-consultancy.onrender.com", data);
+      await axios.post(
+        "https://backend-ktalent-human-consultancy.onrender.com/apply",
+        data
+      );
 
       setSuccess("Application submitted successfully!");
       setFormData({ name: "", email: "", phone: "", resume: null });
 
       setTimeout(() => {
         setSuccess("");
-        onClose(); // form close after success
+        onClose();
       }, 2000);
     } catch (error) {
       console.error(error);
-      setSuccess(" Failed to submit application. Try again!");
+      setSuccess("❌ Failed to submit application. Try again!");
     } finally {
       setLoading(false);
     }
@@ -51,7 +54,6 @@ export default function ApplyForm({ jobTitle, onClose }) {
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
       <div className="bg-white p-6 rounded-xl shadow-lg w-full max-w-lg relative">
-        {/* Close Button */}
         <button
           className="absolute top-3 right-3 text-gray-600 hover:text-red-500"
           onClick={onClose}
@@ -108,7 +110,11 @@ export default function ApplyForm({ jobTitle, onClose }) {
         </form>
 
         {success && (
-          <p className="mt-4 text-center font-medium text-green-600">
+          <p
+            className={`mt-4 text-center font-medium ${
+              success.startsWith("❌") ? "text-red-600" : "text-green-600"
+            }`}
+          >
             {success}
           </p>
         )}
