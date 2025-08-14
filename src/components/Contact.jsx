@@ -23,15 +23,14 @@ export default function Contact() {
 
     try {
       const res = await fetch(
-  "https://backend-ktalent-human-consultancy.onrender.com/contact",
+  "https://backend-ktalent-human-consultancy.onrender.com/send-email",
   {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(formData),
   }
 );
+
 
       
 

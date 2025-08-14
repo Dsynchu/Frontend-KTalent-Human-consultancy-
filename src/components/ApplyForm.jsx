@@ -31,10 +31,11 @@ export default function ApplyForm({ jobTitle, onClose }) {
       data.append("phone", formData.phone);
       data.append("resume", formData.resume);
 
-      await axios.post(
-        "https://backend-ktalent-human-consultancy.onrender.com/apply",
-        data
-      );
+    await axios.post(
+  "https://backend-ktalent-human-consultancy.onrender.com/apply-job",
+  data
+);
+
 
       setSuccess("Application submitted successfully!");
       setFormData({ name: "", email: "", phone: "", resume: null });
